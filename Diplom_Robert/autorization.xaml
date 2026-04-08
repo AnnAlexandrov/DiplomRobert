@@ -1,0 +1,116 @@
+﻿<Window x:Class="Diplom_Robert.autorization"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Diplom_Robert"
+        mc:Ignorable="d"
+        Title="autorization" Height="600" Width="950">
+    <Grid>
+        <Border Width="450" Height="400" 
+             Background="White" 
+             CornerRadius="30"
+             VerticalAlignment="Center"
+             HorizontalAlignment="Center"
+             BorderBrush="Black" BorderThickness="1">
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+
+                <Image Source="img/logo.png" Height="100"></Image>
+
+                <TextBlock Text="АВТОРИЗАЦИЯ"
+                           FontSize="26"
+                           FontFamily="Arial"
+                           FontWeight="Bold" />
+
+                <TextBlock Text="Логин"
+                           FontSize="13"
+                           FontFamily="Arial"
+                           FontWeight="Bold"
+                           Foreground="Gray"/>
+
+                <Border CornerRadius="5" 
+                        Background="White" 
+                        BorderBrush="Black" 
+                        BorderThickness="1"
+                        Padding="2">
+                    <TextBox BorderThickness="0" 
+                             Background="Transparent"
+                             VerticalContentAlignment="Center"
+                             x:Name="LoginTextBox" TextChanged="LoginTextBox_TextChanged"/>
+                </Border>
+
+                <TextBlock Text="Пароль"
+           FontSize="13"
+           FontFamily="Arial"
+           FontWeight="Bold"
+           Foreground="Gray"/>
+                <Border CornerRadius="5" 
+        Background="White" 
+        BorderBrush="Black" 
+        BorderThickness="1"
+        Padding="2">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <PasswordBox Grid.Column="0"
+                     BorderThickness="0" 
+                     Background="Transparent"
+                     VerticalContentAlignment="Center"
+                     x:Name="PasswordBox"
+                     PasswordChar="•" Height="25" VerticalAlignment="Top"/>
+
+                        <!-- TextBox для показа пароля (скрыт по умолчанию) -->
+                        <TextBox Grid.Column="0"
+                 BorderThickness="0"
+                 Background="Transparent"
+                 VerticalContentAlignment="Center"
+                 x:Name="PasswordTextBox"
+                 Visibility="Collapsed"/>
+
+                        <Button Grid.Column="1"
+                x:Name="TogglePasswordButton"
+                Width="30" Height="25"
+                Background="Transparent"
+                BorderThickness="0"
+                Cursor="Hand"
+                Click="TogglePassword_Click"
+                ToolTip="Показать/скрыть пароль">
+                            <TextBlock x:Name="EyeIcon" Text="👁" FontSize="14"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Button Content="ВОЙТИ" 
+     Background="White"
+     Foreground="Black"
+     BorderBrush="Black"
+     BorderThickness="1"
+     FontWeight="Bold"
+     Height="30"
+     Width="120"
+     FontSize="15"
+     Margin="15"
+                        Click="login_button">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border CornerRadius="5" 
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter HorizontalAlignment="Center" 
+                                  VerticalAlignment="Center"
+                                  Margin="10,5"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,116 @@
+﻿<Window x:Class="Diplom_Robert.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Diplom_Robert"
+        mc:Ignorable="d"
+        Title="Учет криптографических средств" 
+        Height="1080" Width="1920"
+        Closed="Window_Closed">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Шапка -->
+            <RowDefinition Height="*"/>
+            <!-- Контент -->
+        </Grid.RowDefinitions>
+
+        <!-- Шапка с меню -->
+        <Border Grid.Row="0" Background="White" Padding="10" BorderBrush="Black" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Левая часть — логотип и меню -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Image Source="img/logo.png" Height="50"/>
+                    <TextBlock Text="Учет КС" Foreground="Black" FontSize="20" 
+                      FontWeight="Bold" VerticalAlignment="Center" Margin="5,0,0,0"/>
+                    <Button Content="Устройства" Margin="20,0,0,0" Background="Transparent" 
+                    Foreground="Green" BorderThickness="0" FontSize="20" 
+                    FontWeight="Bold" Click="DeviceButtonClick"/>
+                    <Button Content="Отчеты" Margin="10,0,0,0" Background="Transparent" 
+                    Foreground="Green" BorderThickness="0" FontSize="20" 
+                    FontWeight="Bold" Click="ReportsButtonClick"/>
+                    <Button Content="История изменений" Margin="10,0,0,0" Background="Transparent" 
+                    Foreground="Green" BorderThickness="0" FontSize="20" 
+                    FontWeight="Bold" Click="HistoryButtonClick"/>
+                    <Button Content="Выход" Margin="10,0,0,0" Background="Transparent" 
+                    Foreground="Green" BorderThickness="0" FontSize="20" 
+                    FontWeight="Bold" Click="ExitButtonClick"/>
+                </StackPanel>
+
+                <!-- Правая часть — пользователь -->
+                <StackPanel Grid.Column="1" Orientation="Vertical" 
+                    VerticalAlignment="Center" HorizontalAlignment="Right" Margin="10,0">
+                    <TextBlock x:Name="UserNameText" FontSize="14" FontWeight="Bold" 
+                       Foreground="Black" HorizontalAlignment="Right"/>
+                    <TextBlock x:Name="UserJobText" FontSize="12" 
+                       Foreground="Gray" HorizontalAlignment="Right"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Контент - карточки статистики -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Для карточек -->
+                <RowDefinition Height="*"/>
+                <!-- Для Frame -->
+            </Grid.RowDefinitions>
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Карточки в первой строке -->
+            <!-- Карточка 1: Всего устройств -->
+            <Border Grid.Row="0" Grid.Column="0" 
+                    CornerRadius="10" Background="White" 
+                    BorderBrush="#E0E0E0" BorderThickness="1" Margin="10" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Всего устройств" FontSize="14" Foreground="Gray"/>
+                    <TextBlock x:Name="TotalDevicesText" Text="0" FontSize="32" 
+                             FontWeight="Bold" Foreground="#0078D7"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Карточка 2: В эксплуатации -->
+            <Border Grid.Row="0" Grid.Column="1" 
+                    CornerRadius="10" Background="White" 
+                    BorderBrush="#E0E0E0" BorderThickness="1" Margin="10" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="В эксплуатации" FontSize="14" Foreground="Gray"/>
+                    <TextBlock x:Name="ActiveDevicesText" Text="0" FontSize="32" 
+                             FontWeight="Bold" Foreground="Green"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Карточка 3: Требуют внимания -->
+            <Border Grid.Row="0" Grid.Column="2" 
+                    CornerRadius="10" Background="White" 
+                    BorderBrush="#E0E0E0" BorderThickness="1" Margin="10" Padding="20">
+                <StackPanel>
+                    <TextBlock Text="Требуют внимания" FontSize="14" Foreground="Gray"/>
+                    <TextBlock x:Name="AttentionDevicesText" Text="0" FontSize="32" 
+                             FontWeight="Bold" Foreground="Orange"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Frame во второй строке на все три колонки -->
+            <Frame x:Name="MainFrame" 
+                   Grid.Row="1" 
+                   Grid.ColumnSpan="3"
+                   Margin="10,0,10,10"
+                   NavigationUIVisibility="Hidden"/>
+
+        </Grid>
+    </Grid>
+</Window>

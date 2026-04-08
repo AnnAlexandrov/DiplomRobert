@@ -1,0 +1,527 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище diplom_m2Model" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="device_history">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_devise" Type="int" Nullable="false" />
+          <Property Name="id_user" Type="int" Nullable="false" />
+          <Property Name="action_type" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="action_date" Type="datetime" Nullable="false" />
+          <Property Name="old_values" Type="nvarchar(max)" />
+          <Property Name="new_values" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="devise">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="invent_number" Type="nvarchar" MaxLength="100" />
+          <Property Name="id_type_devise" Type="int" Nullable="false" />
+          <Property Name="serial_number" Type="nvarchar" MaxLength="100" />
+          <Property Name="id_statys" Type="int" />
+          <Property Name="id_location" Type="int" />
+          <Property Name="name_device" Type="nvarchar" MaxLength="200" />
+          <Property Name="id_responsible" Type="int" />
+        </EntityType>
+        <EntityType Name="job_title">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" Nullable="false" />
+          <Property Name="name_job_title" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="location_devise">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_location" Type="nvarchar" MaxLength="1000" />
+        </EntityType>
+        <EntityType Name="statys">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_statys" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="type_devise">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="name_type" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="username" Type="nvarchar" MaxLength="100" />
+          <Property Name="user_login" Type="nvarchar" MaxLength="1000" />
+          <Property Name="passwords" Type="nvarchar" MaxLength="100" />
+          <Property Name="id_job_title" Type="int" />
+        </EntityType>
+        <Association Name="fk_history_devise">
+          <End Role="devise" Type="Self.devise" Multiplicity="1" />
+          <End Role="device_history" Type="Self.device_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="devise">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="device_history">
+              <PropertyRef Name="id_devise" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_history_user">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="device_history" Type="Self.device_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="device_history">
+              <PropertyRef Name="id_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_job_title">
+          <End Role="job_title" Type="Self.job_title" Multiplicity="0..1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="job_title">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="id_job_title" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_location">
+          <End Role="location_devise" Type="Self.location_devise" Multiplicity="0..1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="location_devise">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_location" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_statys">
+          <End Role="statys" Type="Self.statys" Multiplicity="0..1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="statys">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_statys" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_type">
+          <End Role="type_devise" Type="Self.type_devise" Multiplicity="1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_devise">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_type_devise" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_users">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_responsible" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище diplom_m2ModelContainer">
+          <EntitySet Name="device_history" EntityType="Self.device_history" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="devise" EntityType="Self.devise" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="job_title" EntityType="Self.job_title" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="location_devise" EntityType="Self.location_devise" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="statys" EntityType="Self.statys" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="type_devise" EntityType="Self.type_devise" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="fk_history_devise" Association="Self.fk_history_devise">
+            <End Role="devise" EntitySet="devise" />
+            <End Role="device_history" EntitySet="device_history" />
+          </AssociationSet>
+          <AssociationSet Name="fk_history_user" Association="Self.fk_history_user">
+            <End Role="users" EntitySet="users" />
+            <End Role="device_history" EntitySet="device_history" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_job_title" Association="Self.fk_id_job_title">
+            <End Role="job_title" EntitySet="job_title" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_location" Association="Self.fk_id_location">
+            <End Role="location_devise" EntitySet="location_devise" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_statys" Association="Self.fk_id_statys">
+            <End Role="statys" EntitySet="statys" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_type" Association="Self.fk_id_type">
+            <End Role="type_devise" EntitySet="type_devise" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_users" Association="Self.fk_id_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="diplom_m2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="device_history">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_devise" Type="Int32" Nullable="false" />
+          <Property Name="id_user" Type="Int32" Nullable="false" />
+          <Property Name="action_type" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="action_date" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="old_values" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="new_values" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="devise" Relationship="Self.fk_history_devise" FromRole="device_history" ToRole="devise" />
+          <NavigationProperty Name="users" Relationship="Self.fk_history_user" FromRole="device_history" ToRole="users" />
+        </EntityType>
+        <EntityType Name="devise">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="invent_number" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="id_type_devise" Type="Int32" Nullable="false" />
+          <Property Name="serial_number" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="id_statys" Type="Int32" />
+          <Property Name="id_location" Type="Int32" />
+          <Property Name="name_device" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="id_responsible" Type="Int32" />
+          <NavigationProperty Name="device_history" Relationship="Self.fk_history_devise" FromRole="devise" ToRole="device_history" />
+          <NavigationProperty Name="location_devise" Relationship="Self.fk_id_location" FromRole="devise" ToRole="location_devise" />
+          <NavigationProperty Name="statys" Relationship="Self.fk_id_statys" FromRole="devise" ToRole="statys" />
+          <NavigationProperty Name="type_devise" Relationship="Self.fk_id_type" FromRole="devise" ToRole="type_devise" />
+          <NavigationProperty Name="users" Relationship="Self.fk_id_users" FromRole="devise" ToRole="users" />
+        </EntityType>
+        <EntityType Name="job_title">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" />
+          <Property Name="name_job_title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="users" Relationship="Self.fk_id_job_title" FromRole="job_title" ToRole="users" />
+        </EntityType>
+        <EntityType Name="location_devise">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_location" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="devise" Relationship="Self.fk_id_location" FromRole="location_devise" ToRole="devise" />
+        </EntityType>
+        <EntityType Name="statys">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_statys" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="devise" Relationship="Self.fk_id_statys" FromRole="statys" ToRole="devise" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="type_devise">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="name_type" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="devise" Relationship="Self.fk_id_type" FromRole="type_devise" ToRole="devise" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="username" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="user_login" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="passwords" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="id_job_title" Type="Int32" />
+          <NavigationProperty Name="device_history" Relationship="Self.fk_history_user" FromRole="users" ToRole="device_history" />
+          <NavigationProperty Name="devise" Relationship="Self.fk_id_users" FromRole="users" ToRole="devise" />
+          <NavigationProperty Name="job_title" Relationship="Self.fk_id_job_title" FromRole="users" ToRole="job_title" />
+        </EntityType>
+        <Association Name="fk_history_devise">
+          <End Role="devise" Type="Self.devise" Multiplicity="1" />
+          <End Role="device_history" Type="Self.device_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="devise">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="device_history">
+              <PropertyRef Name="id_devise" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_history_user">
+          <End Role="users" Type="Self.users" Multiplicity="1" />
+          <End Role="device_history" Type="Self.device_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="device_history">
+              <PropertyRef Name="id_user" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_location">
+          <End Role="location_devise" Type="Self.location_devise" Multiplicity="0..1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="location_devise">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_location" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_statys">
+          <End Role="statys" Type="Self.statys" Multiplicity="0..1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="statys">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_statys" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_type">
+          <End Role="type_devise" Type="Self.type_devise" Multiplicity="1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="type_devise">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_type_devise" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_users">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="devise" Type="Self.devise" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="devise">
+              <PropertyRef Name="id_responsible" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="fk_id_job_title">
+          <End Role="job_title" Type="Self.job_title" Multiplicity="0..1" />
+          <End Role="users" Type="Self.users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="job_title">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="users">
+              <PropertyRef Name="id_job_title" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="diplom_m2Entities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="device_history" EntityType="Self.device_history" />
+          <EntitySet Name="devise" EntityType="Self.devise" />
+          <EntitySet Name="job_title" EntityType="Self.job_title" />
+          <EntitySet Name="location_devise" EntityType="Self.location_devise" />
+          <EntitySet Name="statys" EntityType="Self.statys" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="type_devise" EntityType="Self.type_devise" />
+          <EntitySet Name="users" EntityType="Self.users" />
+          <AssociationSet Name="fk_history_devise" Association="Self.fk_history_devise">
+            <End Role="devise" EntitySet="devise" />
+            <End Role="device_history" EntitySet="device_history" />
+          </AssociationSet>
+          <AssociationSet Name="fk_history_user" Association="Self.fk_history_user">
+            <End Role="users" EntitySet="users" />
+            <End Role="device_history" EntitySet="device_history" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_location" Association="Self.fk_id_location">
+            <End Role="location_devise" EntitySet="location_devise" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_statys" Association="Self.fk_id_statys">
+            <End Role="statys" EntitySet="statys" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_type" Association="Self.fk_id_type">
+            <End Role="type_devise" EntitySet="type_devise" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_users" Association="Self.fk_id_users">
+            <End Role="users" EntitySet="users" />
+            <End Role="devise" EntitySet="devise" />
+          </AssociationSet>
+          <AssociationSet Name="fk_id_job_title" Association="Self.fk_id_job_title">
+            <End Role="job_title" EntitySet="job_title" />
+            <End Role="users" EntitySet="users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище diplom_m2ModelContainer" CdmEntityContainer="diplom_m2Entities">
+          <EntitySetMapping Name="device_history">
+            <EntityTypeMapping TypeName="diplom_m2Model.device_history">
+              <MappingFragment StoreEntitySet="device_history">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="id_devise" ColumnName="id_devise" />
+                <ScalarProperty Name="id_user" ColumnName="id_user" />
+                <ScalarProperty Name="action_type" ColumnName="action_type" />
+                <ScalarProperty Name="action_date" ColumnName="action_date" />
+                <ScalarProperty Name="old_values" ColumnName="old_values" />
+                <ScalarProperty Name="new_values" ColumnName="new_values" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="devise">
+            <EntityTypeMapping TypeName="diplom_m2Model.devise">
+              <MappingFragment StoreEntitySet="devise">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="invent_number" ColumnName="invent_number" />
+                <ScalarProperty Name="id_type_devise" ColumnName="id_type_devise" />
+                <ScalarProperty Name="serial_number" ColumnName="serial_number" />
+                <ScalarProperty Name="id_statys" ColumnName="id_statys" />
+                <ScalarProperty Name="id_location" ColumnName="id_location" />
+                <ScalarProperty Name="name_device" ColumnName="name_device" />
+                <ScalarProperty Name="id_responsible" ColumnName="id_responsible" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="job_title">
+            <EntityTypeMapping TypeName="diplom_m2Model.job_title">
+              <MappingFragment StoreEntitySet="job_title">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name_job_title" ColumnName="name_job_title" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="location_devise">
+            <EntityTypeMapping TypeName="diplom_m2Model.location_devise">
+              <MappingFragment StoreEntitySet="location_devise">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name_location" ColumnName="name_location" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="statys">
+            <EntityTypeMapping TypeName="diplom_m2Model.statys">
+              <MappingFragment StoreEntitySet="statys">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name_statys" ColumnName="name_statys" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="diplom_m2Model.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="type_devise">
+            <EntityTypeMapping TypeName="diplom_m2Model.type_devise">
+              <MappingFragment StoreEntitySet="type_devise">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="name_type" ColumnName="name_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="diplom_m2Model.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="username" ColumnName="username" />
+                <ScalarProperty Name="user_login" ColumnName="user_login" />
+                <ScalarProperty Name="passwords" ColumnName="passwords" />
+                <ScalarProperty Name="id_job_title" ColumnName="id_job_title" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

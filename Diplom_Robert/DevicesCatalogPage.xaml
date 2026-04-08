@@ -1,0 +1,103 @@
+﻿<Page x:Class="Diplom_Robert.DevicesCatalogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Diplom_Robert"
+      mc:Ignorable="d" 
+      d:DesignHeight="1008" d:DesignWidth="1920"
+      Title="Каталог устройств"
+      Unloaded="Page_Unloaded">
+
+    <!-- Ресурсы страницы -->
+    <!--<Page.Resources>
+        <local:StatusColorConverter x:Key="StatusColorConverter"/>
+    </Page.Resources>-->
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель управления -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="Добавить" Width="100" Height="30" Margin="0,0,10,0"
+                    Click="AddButton_Click"/>
+            <Button Content="Редактировать" Width="100" Height="30" Margin="0,0,10,0"
+                    Click="EditButton_Click"/>
+            <Button Content="Удалить" Width="100" Height="30" Margin="0,0,10,0"
+                    Click="DeleteButton_Click"/>
+            <TextBlock Text="Поиск:" Foreground="Green" VerticalAlignment="Center" 
+                      FontWeight="Bold" FontSize="16" Margin="5"/>
+            <TextBox x:Name="SearchBox" Width="200" Height="30" 
+                     TextChanged="SearchBox_TextChanged"/>
+        </StackPanel>
+
+        <!-- Таблица устройств -->
+        <DataGrid Grid.Row="1" x:Name="DevicesGrid" 
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  AlternatingRowBackground="#F5F5F5"
+                  AlternationCount="2"
+                  Margin="0,5,0,0">
+
+            <DataGrid.Resources>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="VerticalAlignment" Value="Center"/>
+                    <Setter Property="Padding" Value="5"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                </Style>
+            </DataGrid.Resources>
+
+            <DataGrid.Columns>
+                <!-- Скрытый столбец с ID -->
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="0" 
+                                    Visibility="Collapsed"/>
+
+                <DataGridTextColumn Header="Инв. номер" 
+                                  Binding="{Binding InventoryNumber}" 
+                                  Width="120"/>
+
+                <DataGridTextColumn Header="Наименование" 
+                                  Binding="{Binding Name}" 
+                                  Width="200"/>
+
+                <DataGridTextColumn Header="Тип" 
+                                  Binding="{Binding DeviceType}" 
+                                  Width="150"/>
+
+                <DataGridTextColumn Header="Серийный номер" 
+                                  Binding="{Binding SerialNumber}" 
+                                  Width="150"/>
+                
+
+                <!-- ИСПРАВЛЕННАЯ КОЛОНКА СТАТУСА -->
+                <!--<DataGridTextColumn Header="Статус" 
+                                  Binding="{Binding Status}" 
+                                  Width="120">
+                    <DataGridTextColumn.ElementStyle>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" 
+                                    Value="{Binding Status, Converter={StaticResource StatusColorConverter}}"/>
+                            <Setter Property="FontWeight" Value="Bold"/>
+                        </Style>
+                    </DataGridTextColumn.ElementStyle>
+                </DataGridTextColumn>-->
+                <DataGridTextColumn Header="Статус" 
+                  Binding="{Binding Status}" 
+                  Width="120"/>
+                <DataGridTextColumn Header="Местонахождение" 
+                                  Binding="{Binding Location}" 
+                                  Width="*"/>
+
+                <DataGridTextColumn Header="Ответственный" 
+                    Binding="{Binding Responsible}" 
+                    Width="180"/>
+                
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="ad7371b2b706452b9dd0137a562fac73" Name="Diagram1" ZoomLevel="85">
+        <EntityTypeShape EntityType="diplom_m2Model.device_history" Width="1.5" PointX="5.25" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="diplom_m2Model.devise" Width="1.5" PointX="8.25" PointY="3.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="diplom_m2Model.job_title" Width="1.5" PointX="0.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="diplom_m2Model.location_devise" Width="1.5" PointX="6" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="diplom_m2Model.statys" Width="1.5" PointX="6" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="diplom_m2Model.sysdiagrams" Width="1.5" PointX="0.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="diplom_m2Model.type_devise" Width="1.5" PointX="6" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="diplom_m2Model.users" Width="1.5" PointX="3" PointY="3.625" IsExpanded="true" />
+        <AssociationConnector Association="diplom_m2Model.fk_history_devise" ManuallyRouted="false" />
+        <AssociationConnector Association="diplom_m2Model.fk_history_user" ManuallyRouted="false" />
+        <AssociationConnector Association="diplom_m2Model.fk_id_location" ManuallyRouted="false" />
+        <AssociationConnector Association="diplom_m2Model.fk_id_statys" ManuallyRouted="false" />
+        <AssociationConnector Association="diplom_m2Model.fk_id_type" ManuallyRouted="false" />
+        <AssociationConnector Association="diplom_m2Model.fk_id_users" ManuallyRouted="false" />
+        <AssociationConnector Association="diplom_m2Model.fk_id_job_title" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
